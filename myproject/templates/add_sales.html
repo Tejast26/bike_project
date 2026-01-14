@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Sale</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fdfefe;
+            padding: 40px;
+        }
+        form {
+            background: #ffffff;
+            padding: 25px;
+            width: 320px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        h1 {
+            color: #8e44ad;
+        }
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        button {
+            background-color: #8e44ad;
+            color: white;
+            border: none;
+        }
+        button:hover {
+            background-color: #6c3483;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Add Sale</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="bike">Select Bike:</label>
+    <select name="bike" id="bike" required>
+        <option value="">-- Select a Bike --</option>
+        {% for bike in bikes %}
+        <option value="{{ bike.id }}">{{ bike.company }} - {{ bike.model_name }} (₹{{ bike.cost }})</option>
+        {% endfor %}
+    </select>
+
+    <label for="payment_type">Payment Type:</label>
+    <select name="payment_type" id="payment_type" required>
+        <option value="">-- Select Payment Type --</option>
+        <option value="Cash">Full Cash</option>
+        <option value="EMI">EMI</option>
+    </select>
+
+    <label for="emi_months">EMI Months (if EMI):</label>
+    <input type="number" name="emi_months" id="emi_months" placeholder="Enter number of months">
+
+    <button type="submit">Save Sale</button>
+</form>
+
+<a href="/">⬅ Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Sale</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fdfefe;
+            padding: 40px;
+        }
+        form {
+            background: #ffffff;
+            padding: 25px;
+            width: 320px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        h1 {
+            color: #8e44ad;
+        }
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #8e44ad;
+            color: white;
+            border: none;
+        }
+        button:hover {
+            background-color: #6c3483;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Edit Sale</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="bike">Bike:</label>
+    <select name="bike" id="bike" required>
+        {% for bike in bikes %}
+            <option value="{{ bike.id }}" {% if sale.bike.id == bike.id %}selected{% endif %}>{{ bike.company }} - {{ bike.model_name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="payment_type">Payment Type:</label>
+    <select name="payment_type" id="payment_type" required>
+        <option value="Cash" {% if sale.payment_type == 'Cash' %}selected{% endif %}>Cash</option>
+        <option value="EMI" {% if sale.payment_type == 'EMI' %}selected{% endif %}>EMI</option>
+    </select>
+
+    <label for="emi_months">EMI Months (if EMI):</label>
+    <input type="number" name="emi_months" id="emi_months" value="{{ sale.emi_months|default:'' }}">
+
+    <button type="submit">Update Sale</button>
+</form>
+
+<a href="{% url 'dashboard' %}">Back</a>
+
+</body>
+</html>
